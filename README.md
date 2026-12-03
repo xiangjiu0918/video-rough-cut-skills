@@ -3,7 +3,7 @@
 这个仓库规划两个可独立使用的技能：
 
 - `bgm-shortlist`：按视频内容或指定风格寻找有明确许可、可试听的配乐。现阶段保留原有实现。
-- `video-rough-cut`：从需求和素材出发，组织段落、选曲、粗剪、检查并交付可在剪映继续编辑的工程及 MP4 预览。当前文件是供 review 的骨架。
+- `video-rough-cut`：从需求和素材出发，组织段落并粗剪；用户审看镜头排布后处理文案、配音和配乐，检查并交付可在剪映继续编辑的工程及 MP4 预览。当前文件是供 review 的骨架。
 
 ## 安装
 
@@ -11,9 +11,11 @@
 
 ## 剪辑工具
 
-`video-rough-cut` 不绑定剪辑软件。执行时选择能够满足交付要求的工具，并读取该工具当时提供的技能和操作文档。
+`video-rough-cut` 使用 ChatCut 建立和修改时间线，最终按目标软件导出可编辑工程。
 
-当前可选路径之一是 ChatCut Desktop：[官方安装指南](https://chatcut.io/desktop)、[ChatCut Skills 说明](https://chatcut.io/docs/skills-overview)、[剪映草稿导出说明](https://chatcut.io/docs/export-capcut-jianying)。安装后先发现并读取与当前任务相关的 `chatcut-*` 技能；本仓库不复制 ChatCut 的技能内容。
+使用 ChatCut Desktop：[官方安装指南](https://chatcut.io/desktop)、[ChatCut Skills 说明](https://chatcut.io/docs/skills-overview)、[剪映草稿导出说明](https://chatcut.io/docs/export-capcut-jianying)。安装后先发现并读取与当前任务相关的 `chatcut-*` 技能；本仓库不复制 ChatCut 的技能内容。
+
+若在后期配音阶段使用剪映的“文本朗读”，从[剪映官网](https://www.jianying.com/)获取软件，并以用户当前版本的音色目录为准。
 
 ## 交付边界
 

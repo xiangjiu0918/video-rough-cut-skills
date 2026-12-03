@@ -7,6 +7,8 @@
 :root{--ink:#e9eee8;--muted:#aab8af;--bg:#111a17;--panel:#1a2822;--line:#30433a;--mint:#c4e2cc;--accent:#a8c9b2;--gold:#e6cb91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#2c4738 0%,transparent 42%),var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:1040px;margin:0 auto;padding:54px 24px 72px}.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:12px;font-weight:700}.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-bottom:30px;border-bottom:1px solid var(--line)}h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(34px,6vw,56px);font-weight:500;line-height:1.1;margin:12px 0}.sub{color:var(--muted);max-width:650px;margin:12px 0 0}.count{border:1px solid #789180;border-radius:999px;padding:8px 13px;color:var(--mint);white-space:nowrap}.section{margin-top:32px}.section summary{cursor:pointer;padding:10px 0;color:var(--mint);border-bottom:1px solid var(--line)}.group-title{font-size:18px;font-weight:600}.group-count{margin-inline-start:8px;color:var(--muted);font-size:13px}.section .cards{margin-top:14px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#1c2c25,#17221e);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;min-height:290px}.card-top{display:flex;justify-content:space-between;gap:12px}.tag{font-size:12px;border:1px solid #496154;border-radius:99px;padding:4px 9px;color:var(--mint);height:max-content}.num{color:#71877a;font-size:13px}.card h3{font:500 25px/1.2 Georgia,"Songti SC",serif;margin:12px 0 2px}.artist{font-size:13px;color:var(--muted)}.reason{color:#d4ded6;margin:14px 0 16px;font-size:14px;min-height:44px}.why{color:var(--gold);font-size:12px;margin-top:-9px;margin-bottom:14px}.audio{width:100%;height:40px;filter:sepia(.12) saturate(.7)}.actions{display:flex;align-items:center;gap:10px;margin-top:14px}.download{display:inline-block;background:var(--mint);color:#142219;text-decoration:none;font-weight:700;border-radius:9px;padding:9px 13px;font-size:14px}.source{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.license{margin-top:auto;padding-top:14px;color:#87988d;font-size:11px}.note{margin-top:22px;padding:17px 19px;border:1px solid #62563a;background:#28251b;border-radius:12px;color:#d4c7a5;font-size:13px}.note a{color:#e9d8aa}.fine{color:#86958c;font-size:12px;margin-top:22px}.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:#809087;font-size:12px}@media(max-width:700px){.hero{grid-template-columns:1fr;align-items:start}.cards{grid-template-columns:1fr}.card{min-height:0}.reason{min-height:0}}
 [hidden]{display:none!important}.download{border:0;cursor:pointer;font:inherit;font-size:14px}.actions{flex-wrap:wrap}.error{color:var(--gold);font-size:13px}
 .criteria{color:var(--muted);margin:12px 0 0;font-size:14px}
+.placement{display:inline-block;margin:14px 0 2px;padding:5px 10px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-size:14px}.context{margin:8px 0 0;color:var(--ink);font-size:14px}.use{margin:0 0 12px;color:var(--gold);font-size:13px}.pick,.none{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:8px;line-height:1.3;cursor:pointer}.pick{margin-top:auto;padding-top:12px;color:var(--mint);font-weight:600}.pick input,.none input{display:block;margin:0;accent-color:var(--mint);width:18px;height:18px}.none{margin-top:14px;color:var(--muted);font-size:14px}.submit{margin-top:28px;padding:13px 20px;border:0;border-radius:10px;background:var(--mint);color:#142219;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}.submit:hover{background:#e2f3e6}#status{color:var(--gold)}
+.toast{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10;min-width:160px;max-width:calc(100vw - 32px);padding:11px 18px;border:1px solid #86ab90;border-radius:10px;background:#e9f5e9;color:#193b26;box-shadow:0 8px 28px #0008;text-align:center;font-size:14px;font-weight:600;pointer-events:none;animation:toast-in .18s ease-out}@keyframes toast-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}@media(prefers-reduced-motion:reduce){.toast{animation:none}}
 </style>
 <script src="tracks.js" defer></script>
 <script src="playlist.js" defer></script>
@@ -16,17 +18,21 @@
   <header class="hero">
     <div>
       <h1 id="title">BGM 试听单</h1>
-      <p class="sub">试听候选曲目，下载喜欢的版本。</p>
+      <p class="sub">按使用位置试听，逐段选一首，也可以保留原声、不添加新声音。提交后我会按选择配到时间线上。</p>
     </div>
     <div id="count" class="count" hidden></div>
   </header>
   <p id="status" role="status"></p>
   <div id="groups"></div>
+  <button id="submit-selection" class="submit" type="button">保存选择</button>
   <template id="group-template">
     <details class="section" open>
       <summary><span class="group-title"></span> <span class="group-count"></span></summary>
+      <div class="placement"></div>
+      <p class="context"></p>
       <p class="criteria"></p>
       <div class="cards"></div>
+      <label class="none"><input type="radio"><span>保留原声／不加新声音</span></label>
     </details>
   </template>
   <template id="track-template">
@@ -34,6 +40,7 @@
       <h3></h3>
       <div class="artist"></div>
       <p class="reason"></p>
+      <p class="use"></p>
       <audio class="audio" controls preload="metadata"></audio>
       <p class="error" role="status" hidden></p>
       <div class="actions">
@@ -41,8 +48,10 @@
         <a class="source origin" target="_blank" rel="noreferrer">曲库来源</a>
       </div>
       <div class="license"><a class="source" target="_blank" rel="noreferrer"></a></div>
+      <label class="pick"><input type="radio"><span>选这首用于上方位置</span></label>
     </article>
   </template>
 </main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
