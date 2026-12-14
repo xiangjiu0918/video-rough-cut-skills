@@ -16,4 +16,10 @@ description: 根据视频片段或指定风格筛选可下载的配乐与环境�
 
 `tracks.js` 的文件格式为 `globalThis.bgmPlaylist = { title, groups };`。每组填写唯一 `id`、`title`、`criteria`、`tracks`；用于视频时再填 `timeRange`（如 `00:12–00:28`）、`role`（如“情绪推进”或“海边环境音”）、`soundContext`（该段原声与旁白如何处理）。每个候选填写 `id, title, artist, source, duration, reason, audioUrl, fileName, sourceUrl, license, licenseUrl`，可填 `use` 说明计划取用的乐句或进入方式。同一曲目的 ID 可跨组复用，其他曲目用不同 ID；组与曲目 ID 都只含小写英文字母、数字和连字符。使用最终 HTTPS 音频地址，下载服务不会跟随跳转。
 
+### 试听页图片
+
+- 有视频时，选一帧能代表全片的高光画面，用 FFmpeg 导出到试听目录的 `banner.jpg`，在 `bgmPlaylist` 顶层填 `bannerUrl: "banner.jpg"`。横幅居中裁切，左侧叠标题，优先选主体靠右、无字幕的画面。
+- 选曲时检查平台曲目页，能确认属于该曲且允许展示的原始封面，将可用的 HTTPS 图片直链填入候选的 `coverUrl`。同一曲目跨段复用封面，避免用平台标志或分类图代替。
+- 两项均可省略。没有合适图片或加载失败时，页面自动使用内置插画。
+
 运行 `node serve-playlist.cjs`，把打印出的本地地址交给用户。端口冲突时用 `BGM_PORT=0 node serve-playlist.cjs` 分配可用端口。必须通过本地服务打开页面，才能保存选择。替换曲目时更新数据文件，刷新页面即可；若候选发生变化，重新核对 `selection.json`，避免沿用已失效的选择。

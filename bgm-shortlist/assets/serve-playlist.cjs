@@ -7,6 +7,7 @@ const { pipeline } = require("node:stream/promises");
 const assets = new Map([
   ["/", ["index.html", "text/html"]],
   ["/index.html", ["index.html", "text/html"]],
+  ["/banner.jpg", ["banner.jpg", "image/jpeg"]],
   ["/tracks.js", ["tracks.js", "text/javascript"]],
   ["/playlist.js", ["playlist.js", "text/javascript"]],
 ]);
@@ -77,9 +78,12 @@ async function handle(request, response) {
   const asset = assets.get(path);
   if (asset) {
     const [fileName, contentType] = asset;
-    const body = await readFile(join(__dirname, fileName));
+    const body = await readFile(join(__dirname, fileName)).catch(error => {
+      if (error.code !== "ENOENT") throw error;
+    });
+    if (!body) return reply(response, 404, "未找到文件。");
     response.writeHead(200, {
-      "Content-Type": `${contentType}; charset=utf-8`,
+      "Content-Type": contentType.startsWith("text/") ? `${contentType}; charset=utf-8` : contentType,
       "Cache-Control": "no-store",
     });
     return response.end(body);
